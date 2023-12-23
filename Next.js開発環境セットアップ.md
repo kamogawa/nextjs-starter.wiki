@@ -1,6 +1,6 @@
 ※本記事はMacで環境構築することを前提に作成しました。
 
-### Nodejsインストール
+### 1. Nodejsインストール
 Homebrew とは macOS用のパッケージマネージャーで、プログラムのインストールやアンインストールを簡単に行うことができます。
 nodejsのホームページからダウンロードしてインストールすることもできますが、nodebrewと言うnodejsのバージョン管理プログラムを使うと、開発に合わせて簡単にバージョン変更ができますので、こちらを使うことをお勧めします。
 
@@ -29,7 +29,7 @@ nodebrew use v18.16.0
 ```
 バージョンをダウンロードして`nodebrew use`で切り替えることができます。
 
-### Nextjsインストール
+### 2. Nextjsインストール
 プロジェクトを作成するディレクトリで下記のコマンドを実行します。
 ```
 npx create-next-app@latest .
@@ -50,5 +50,47 @@ npx create-next-app@latest .
 ```
 インストールが完了したら、プロジェクトを起動してみます。` ✓ Ready in *.*s`が表示されたら、ブラウザーから[http://localhost:3000](http://localhost:3000)にサクセスして、サンプルページが表示されることが確認できます。
 
+### 3. ESlint
+ESlintはjavasciprtの構文エラーをチェックしてくれるツールです。
+構文エラー以外にも、コーディングスタイルもチェックしてくれるので、チームでプロジェクトを進む場合役立ちます。
+```
+npm install --save-dev @typescript-eslint/eslint-plugin @typescript-eslint/parser 
+```
+軽く説明すると
+@typescript-eslint/eslint-plugin : typescriptにlintルールを適用するプラグイン
+@typescript-eslint/parser : eslintがtypescriptをlintできるようtypescript estreeを活用する　eslint parser
 
+```
+{
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  },
+  "extends": [
+    "next/core-web-vitals",
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:@typescript-eslint/recommended-requiring-type-checking",
+    "prettier"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "ecmaVersion": 12,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+  },
+  "plugins": ["react", "@typescript-eslint", "prettier", "simple-import-sort"],
+  "rules": {
+    "react/react-in-jsx-scope": "off", // import React from 'react' を記載しなくもよい
+    "@typescript-eslint/no-unused-vars": "error", // 変数を宣言して使わない場合エラー
+    "@typescript-eslint/no-explicit-any": "error" // any を使うとエラー
+  }
+}
+```
+Lintルールはプロジェクトに必要なルールで設定してください。
 
