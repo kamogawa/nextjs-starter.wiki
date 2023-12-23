@@ -57,8 +57,10 @@ ESlintはjavasciprtの構文エラーをチェックしてくれるツールで�
 npm install --save-dev @typescript-eslint/eslint-plugin @typescript-eslint/parser 
 ```
 軽く説明すると
+
 @typescript-eslint/eslint-plugin : typescriptにlintルールを適用するプラグイン
-@typescript-eslint/parser : eslintがtypescriptをlintできるようtypescript estreeを活用する　eslint parser
+
+@typescript-eslint/parser : eslintがtypescriptをlintできるようtypescript estree?を活用する ← コードを直してくれるそう
 
 ```
 {
