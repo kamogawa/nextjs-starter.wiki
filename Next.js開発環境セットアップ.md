@@ -96,14 +96,22 @@ npm install --save-dev @typescript-eslint/eslint-plugin @typescript-eslint/parse
 ```
 Lintルールはプロジェクトに必要なルールで設定してください。
 
-.vscode/settings.jsonを設定してください。
+プロジェクトの中に「.vscode/settings.json」を設定するか、VScodeのSettingファイルを修正して保存時、自動的に修正されるようにすることができます。
+
+### 4. Husky
+
+Huskyを使うことで、git hookを利用して、設定したイベント（push, commitなど）でスクリプトを実行することができます。
+チームメンバー全員同じHookを共有することで、コードの品質向上と事前にエラーチェックを行うことができます。
+
+パッケージインストール
 ```
-{
-  "editor.tabSize": 2,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnPaste": true,
-  "editor.formatOnSave": true,
-  "editor.formatOnType": true,
-  "editor.codeActionsOnSave": ["source.fixAll.eslint"]
-}
+npm install husky --save-dev
+npx husky install
+```
+
+事前にインストールするようにpackage.jsonに追加
+```
+  "scripts": {
+    "postinstall": "husky install"
+  },
 ```
