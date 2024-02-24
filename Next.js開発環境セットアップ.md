@@ -96,3 +96,14 @@ npm install --save-dev @typescript-eslint/eslint-plugin @typescript-eslint/parse
 ```
 Lintルールはプロジェクトに必要なルールで設定してください。
 
+.vscode/settings.jsonを設定してください。
+```
+{
+  "editor.tabSize": 2,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnPaste": true,
+  "editor.formatOnSave": true,
+  "editor.formatOnType": true,
+  "editor.codeActionsOnSave": ["source.fixAll.eslint"]
+}
+```
