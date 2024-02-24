@@ -115,3 +115,9 @@ npx husky install
     "postinstall": "husky install"
   },
 ```
+
+hookを設定するコマンドを実行します。
+```
+※ 例）pushをする前に'npm test'を実行するhookを設定
+npx husky add .husky/pre-push "npm test"
+```
