@@ -121,3 +121,31 @@ hookを設定するコマンドを実行します。
 ※ 例）pushをする前に'npm test'を実行するhookを設定
 npx husky add .husky/pre-push "npm test"
 ```
+
+### 5. env-cmd
+env-cmdはNodejsで環境変数を管理するライブラリです。
+このライブラリを使って簡単に環境別の環境変数を設定することができます。
+
+##### インストール
+```
+npm install env-cmd
+```
+「.env.環境名」などで環境変数ファイルを作成してKey=valueで環境変数を記載します。
+
+```
+※.env.dev
+NEXT_PUBLIC_YOUR_KEY=dev
+```
+
+package.jsonにbuildやlocal起動時環境変数を呼び出すように修正します。
+```
+  "scripts": {
+    "dev": "env-cmd -f .env.dev next dev",
+    "build:dev": "env-cmd -f .env.dev next build",
+  },
+```
+
+
+
+
+
