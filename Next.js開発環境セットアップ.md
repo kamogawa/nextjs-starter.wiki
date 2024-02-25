@@ -148,6 +148,36 @@ package.jsonにbuildやlocal起動時環境変数を呼び出すように修正�
 ### 6. msw
 msw(Mock Service Worker)は実際のリクエストをインジェクションして、予め設定してレスポンスを返すことでクライアント側でAPIをMockすることができます。
 mswを使うことでテスト環境以外にも開発時BEがなくてもデバッグできるようになります.
+```
+npm install -D msw
+```
+
+サービスワーカーを追加
+```
+npx msw init public/ --save
+```
+
+handler追加
+ハンドラーはモックAPIのエンドポイントに対するリクエストを処理するための関数です。
+下記の公式文書や本リポジトリの実装を参考に作成してください。
+https://mswjs.io/docs/network-behavior/rest#request-handler
+
+ブラウザのインスタンスファイルを作成「./mocks/browser」
+```
+import { setupWorker } from "msw/browser";
+import { handlers } from "./api/handlers";
+
+export const worker = setupWorker(...handlers);
+```
+
+_app.tsxでモックを起動
+package.jsonでmockで起動するscriptを追加します。（環境変数名は任意でOK）
+_app.tsxでmockインスタンスが呼び出されるように下記を追記します。
+```
+if (process.env.環境変数名 === 'enabled') {
+  require('../mocks')
+}
+```
 
 
 
