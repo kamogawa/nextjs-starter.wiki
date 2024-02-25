@@ -126,7 +126,7 @@ npx husky add .husky/pre-push "npm test"
 env-cmdはNodejsで環境変数を管理するライブラリです。
 このライブラリを使って簡単に環境別の環境変数を設定することができます。
 
-##### インストール
+インストール
 ```
 npm install env-cmd
 ```
